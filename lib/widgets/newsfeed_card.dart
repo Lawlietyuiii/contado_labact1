@@ -16,7 +16,10 @@ class NewsFeedCard extends StatelessWidget {
     required this.date,
     required this.text,
     required this.likes,
+    required this.comments,
+    required this.shares,
     this.imageAsset,
+    this.avatarAsset,
     required this.onLike,
   });
 
@@ -24,7 +27,10 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final String text;
   final int likes;
+  final int comments;
+  final int shares;
   final String? imageAsset;
+  final String? avatarAsset;
   final VoidCallback onLike;
 
   @override
@@ -43,13 +49,17 @@ class NewsFeedCard extends StatelessWidget {
                 // TODO (Enhancement 2): Use or change the avatar for the
                 // user profile image. Replace the icon below with a
                 // CircleAvatar using an AssetImage or NetworkImage.
+                // Uses the profile image when the post has one; otherwise
+                // a person icon is shown.
                 CircleAvatar(
                   radius: 20.r,
                   backgroundColor: AppColors.lightGrey,
-                  backgroundImage: AssetImage(
-                    'assets/images/${authorName.split(' ').first.toLowerCase()}.jpg',
-                     ),
-                  ),
+                  backgroundImage:
+                      avatarAsset != null ? AssetImage(avatarAsset!) : null,
+                  child: avatarAsset == null
+                      ? const Icon(Icons.person, color: AppColors.grey)
+                      : null,
+                ),
                 SizedBox(width: 10.w),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,8 +122,8 @@ class NewsFeedCard extends StatelessWidget {
                 SizedBox(width: 4.w),
                 CustomText(text: '$likes'),
                 const Spacer(),
-                const CustomText(
-                  text: '42 Comments   5 Shares',
+                CustomText(
+                  text: '$comments Comments   $shares Shares',
                   fontSize: 13,
                   color: AppColors.grey,
                 ),

@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import '../widgets/newsfeed_card.dart';
 
-// The newsfeed: a list of two posts.
-// TODO: Post 1 is YOUR post. Replace 'Your Name' with your own name
-// and write your own post text.
-// TODO: Post 2 is by a CLASSMATE you pick. Replace "Classmate's Name"
-// with their name and write their post text.
+// The newsfeed: a list of 10 posts.
+// Enhancement 1: every post has its own values (likes, comments, shares),
+// its own date, and an image only when imageAsset is not null.
 
 class Post {
   Post({
@@ -13,14 +11,20 @@ class Post {
     required this.date,
     required this.text,
     required this.likes,
+    required this.comments,
+    required this.shares,
     this.imageAsset,
+    this.avatarAsset,
   });
 
   final String authorName;
   final String date;
   final String text;
   int likes;
+  final int comments;
+  final int shares;
   final String? imageAsset;
+  final String? avatarAsset;
 }
 
 class NewsFeedScreen extends StatefulWidget {
@@ -32,22 +36,95 @@ class NewsFeedScreen extends StatefulWidget {
 
 class _NewsFeedScreenState extends State<NewsFeedScreen> {
   final List<Post> _posts = [
+    // Post 1: my post. Post 2: my classmate's post (from Lab 1A).
     Post(
       authorName: 'Dave Contado',
       date: 'November 23',
       text: 'Kaya pa ba??',
       likes: 100,
+      comments: 12,
+      shares: 3,
       imageAsset: null,
+      avatarAsset: 'assets/images/dave.jpg',
     ),
     Post(
-      authorName: "James Manuel",
+      authorName: 'James Manuel',
       date: 'December 2',
       text: 'Feeling hot! might delete later ;)) huzzbaiting btw',
       likes: 200,
-      // TODO: Add an image file named post_image.png to assets/images/,
-      // or change this path to your own image. If the file is missing,
-      // the card shows a grey placeholder instead of crashing.
+      comments: 42,
+      shares: 5,
+      // If the image file is missing, the card shows a grey placeholder.
       imageAsset: 'assets/images/post_image.jpg',
+      avatarAsset: 'assets/images/james.jpg',
+    ),
+    // 8 more posts to reach 10.
+    Post(
+      authorName: 'Maria Santos',
+      date: 'December 1',
+      text: 'Finally finished our mobile programming lab. Sana all tapos na!',
+      likes: 56,
+      comments: 8,
+      shares: 1,
+    ),
+    Post(
+      authorName: 'Paolo Reyes',
+      date: 'November 30',
+      text: 'Coffee first, bugs later.',
+      likes: 83,
+      comments: 15,
+      shares: 2,
+      imageAsset: 'assets/images/post_image.jpg',
+    ),
+    Post(
+      authorName: 'Angela Cruz',
+      date: 'November 29',
+      text: 'Group study at the library tonight. Who is coming?',
+      likes: 41,
+      comments: 20,
+      shares: 0,
+    ),
+    Post(
+      authorName: 'Mark Villanueva',
+      date: 'November 28',
+      text: 'Flutter hot reload is the best thing ever.',
+      likes: 120,
+      comments: 18,
+      shares: 7,
+      imageAsset: 'assets/images/post_image.jpg',
+    ),
+    Post(
+      authorName: 'Jasmine Lim',
+      date: 'November 27',
+      text: 'Rainy day, warm milk tea, and a long to-do list.',
+      likes: 64,
+      comments: 6,
+      shares: 2,
+    ),
+    Post(
+      authorName: 'Carlo Mendoza',
+      date: 'November 26',
+      text: 'Who else is sleepy after the exam? Please send help.',
+      likes: 95,
+      comments: 31,
+      shares: 4,
+    ),
+    Post(
+      authorName: 'Bea Navarro',
+      date: 'November 25',
+      text: 'The school fair was so fun! Here are some photos.',
+      likes: 150,
+      comments: 27,
+      shares: 9,
+      imageAsset: 'assets/images/post_image.jpg',
+    ),
+    Post(
+      authorName: 'Ken Aquino',
+      date: 'November 24',
+      text: 'Reminder: submit your lab activity before the deadline.',
+      likes: 77,
+      comments: 10,
+      shares: 6,
     ),
   ];
 
@@ -68,7 +145,10 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           date: post.date,
           text: post.text,
           likes: post.likes,
+          comments: post.comments,
+          shares: post.shares,
           imageAsset: post.imageAsset,
+          avatarAsset: post.avatarAsset,
           onLike: () => _likePost(index),
         );
       },
