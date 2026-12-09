@@ -1,22 +1,37 @@
-import '../widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../constants.dart';
+import 'custom_text.dart';
 
-// One notification row: an avatar icon, a name, what was posted,
-// and a short description.
+// One information row (formerly Notification). It is used in the
+// Notifications tab AND in the About tab of the profile.
+// The leading picture is chosen in this order:
+//   1. icon       (a custom Icon widget)
+//   2. imageUrl   (asset path or network URL)
+//   3. a person icon as the fallback when both are empty.
 // Note: CustomText already scales fontSize with .sp, so plain numbers
 // are passed to it here.
 
-class Notification extends StatelessWidget {
-  const Notification(
-      {super.key,
-      required this.name,
-      required this.post,
-      required this.description});
+class CustomInformation extends StatelessWidget {
+  const CustomInformation({
+    super.key,
+    required this.name,
+    required this.post,
+    required this.description,
+    this.imageUrl,
+    this.icon,
+  });
 
   final String name;
   final String post;
   final String description;
+  final String? imageUrl;
+  final Widget? icon;
+
+  Widget _leading() {
+    if (icon != null) return icon!;
+    return buildAvatar(imageUrl, radius: ScreenUtil().setSp(25));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,13 +39,8 @@ class Notification extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          Icon(
-            Icons.person,
-            size: ScreenUtil().setSp(50),
-          ),
-          SizedBox(
-            width: ScreenUtil().setWidth(10),
-          ),
+          _leading(),
+          SizedBox(width: ScreenUtil().setWidth(10)),
           // Expanded keeps long descriptions from overflowing the row.
           Expanded(
             child: Column(
@@ -43,7 +53,7 @@ class Notification extends StatelessWidget {
                   fontWeight: FontWeight.w800,
                 ),
                 CustomText(
-                  text: 'Posted: $post',
+                  text: post,
                   fontSize: 13,
                   color: Colors.black,
                 ),
@@ -55,7 +65,6 @@ class Notification extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(Icons.more_horiz),
         ],
       ),
     );

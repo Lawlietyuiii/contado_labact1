@@ -1,9 +1,9 @@
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // The Notifications tab: a scrollable list of 20 notifications.
-// Each row is one notif.Notification widget, built from a list,
+// Each row is one CustomInformation widget, built from a list,
 // the same way NewsFeedScreen builds its posts.
 
 class NotificationData {
@@ -11,11 +11,14 @@ class NotificationData {
     required this.name,
     required this.post,
     required this.description,
+    this.imageUrl,
   });
 
   final String name;
   final String post;
   final String description;
+  // Lab 3A: asset path or network URL. Empty -> person icon fallback.
+  final String? imageUrl;
 }
 
 class NotificationScreen extends StatefulWidget {
@@ -71,11 +74,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
       name: 'James Manuel',
       post: 'Photo',
       description: 'James posted a new photo.',
+      imageUrl: 'assets/images/james.jpg',
     ),
     NotificationData(
       name: 'Dave Contado',
       post: 'Status',
       description: 'Dave asked if you are still okay.',
+      imageUrl: 'assets/images/dave.jpg',
     ),
     NotificationData(
       name: 'Rina Garcia',
@@ -139,10 +144,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = _notifications[index];
-          return notif.Notification(
+          return CustomInformation(
             name: item.name,
-            post: item.post,
+            post: 'Posted: ${item.post}',
             description: item.description,
+            imageUrl: item.imageUrl,
           );
         },
       ),

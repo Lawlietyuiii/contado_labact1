@@ -20,3 +20,30 @@ By using an optional imageAsset parameter, conditional rendering, and Flutter's 
 - Long notification text overflowed the row, so I wrapped the text column in `Expanded`.
 - Missing avatar images caused errors for new posts, so I added an optional `avatarAsset` with an icon fallback.
 - `CustomText` already scales the font with `.sp`, so I passed plain numbers to avoid scaling twice.
+
+# Lab Activity 3: Discussion
+
+**Integrating widgets into another screen.** I built `ProfileScreen` (a new tab in the bottom bar) out of widgets I already had, so I only write each design once:
+- `PostCard` (renamed from `NewsFeedCard`) is used in the newsfeed and in the Posts tab of the profile.
+- `CustomInformation` (renamed from `Notification`) is used in the Notifications tab and in the About tab.
+- `CustomButton` is a new reusable button with three types (`elevated`, `outlined`, `text`) used for Follow and Message.
+- The Photos tab uses `GridView.count`.
+
+I pass the data into each widget through its constructor, so the same widget looks different in each screen.
+
+**Enhancement 1 (my name, asset and network images, fallback).** The profile name is my name. I added `imageProviderFor`, `buildImage`, and `buildAvatar` in `constants.dart`. If the value starts with `http`, they use `NetworkImage`; otherwise `AssetImage`. If the value is null or empty, or the image fails to load, a fallback is shown (a person icon or a grey box). `PostCard` and `CustomInformation` use them, so the newsfeed and notification screens handle both kinds of image.
+
+**Enhancement 2 (followers and following).** The numbers are stored in `_followers` and `_following` and shown in a `Row` with `CustomText`.
+
+**Enhancement 3 (reuse the post card).** The Posts tab builds `PostCard` widgets from a list of `Post` objects, the same model the newsfeed uses.
+
+**Enhancement 4 (About tab).** The About tab is a `Column` of `CustomInformation` rows about me (works, studied, lives in, relationship, joined).
+
+**Enhancement 5 (Photos tab).** The Photos tab uses `GridView.count` with 2 columns and 10 px spacing.
+
+**Challenges and how I fixed them.**
+- The profile page scrolls as a whole, and a `GridView` inside a scroll view has no height. I set `shrinkWrap: true` and `NeverScrollableScrollPhysics` so the grid takes its own size and the page does the scrolling.
+- Showing the selected tab's content without a fixed height: I used `DefaultTabController.of(context)` with an `AnimatedBuilder` so the content changes when the tab changes.
+- `PostCard` and `CustomInformation` had asset-only images. I moved the asset and network logic into shared helper functions so the fallback is written once.
+- Renaming the files broke imports, so I updated every import and class name that used `newsfeed_card` and `notification`.
+- `CustomText` already scales the font with `.sp`, so I pass plain numbers to avoid scaling twice.

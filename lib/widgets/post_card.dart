@@ -3,38 +3,39 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-// One post in the newsfeed: avatar, name, date, post text,
-// an optional image, and the like, comment, and share row.
-// Enhancement 1: the image area uses the Image widget.
-// Enhancement 2: the avatar uses a profile image.
-// Enhancement 3: the like and comment buttons are widgets.
+// One post (formerly NewsFeedCard). It is used in the newsfeed AND in the
+// Posts tab of the profile (Lab 3A, Enhancement 3: reuse).
+// imageUrl and profileImageUrl accept an asset path or a network URL.
+// When a value is null or empty, a fallback is shown instead.
 
-class NewsFeedCard extends StatelessWidget {
-  const NewsFeedCard({
+class PostCard extends StatelessWidget {
+  const PostCard({
     super.key,
-    required this.authorName,
+    required this.userName,
+    required this.postContent,
+    required this.numOfLikes,
     required this.date,
-    required this.text,
-    required this.likes,
-    required this.comments,
-    required this.shares,
-    this.imageAsset,
-    this.avatarAsset,
-    required this.onLike,
+    this.comments = 0,
+    this.shares = 0,
+    this.imageUrl,
+    this.profileImageUrl,
+    this.onLike,
   });
 
-  final String authorName;
+  final String userName;
+  final String postContent;
+  final int numOfLikes;
   final String date;
-  final String text;
-  final int likes;
   final int comments;
   final int shares;
-  final String? imageAsset;
-  final String? avatarAsset;
-  final VoidCallback onLike;
+  final String? imageUrl;
+  final String? profileImageUrl;
+  final VoidCallback? onLike;
 
   @override
   Widget build(BuildContext context) {
+    final hasImage = imageUrl != null && imageUrl!.trim().isNotEmpty;
+
     return Card(
       margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
       color: AppColors.white,
@@ -46,26 +47,13 @@ class NewsFeedCard extends StatelessWidget {
             // Avatar, name, and date.
             Row(
               children: [
-                // TODO (Enhancement 2): Use or change the avatar for the
-                // user profile image. Replace the icon below with a
-                // CircleAvatar using an AssetImage or NetworkImage.
-                // Uses the profile image when the post has one; otherwise
-                // a person icon is shown.
-                CircleAvatar(
-                  radius: 20.r,
-                  backgroundColor: AppColors.lightGrey,
-                  backgroundImage:
-                      avatarAsset != null ? AssetImage(avatarAsset!) : null,
-                  child: avatarAsset == null
-                      ? const Icon(Icons.person, color: AppColors.grey)
-                      : null,
-                ),
+                buildAvatar(profileImageUrl, radius: 20.r),
                 SizedBox(width: 10.w),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: authorName,
+                      text: userName,
                       fontWeight: FontWeight.bold,
                     ),
                     CustomText(
@@ -80,34 +68,26 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: 10.h),
-            // Post text.
-            CustomText(text: text),
+            CustomText(text: postContent),
             SizedBox(height: 10.h),
-            // Post image, shown only when the post has one.
-            // TODO (Enhancement 1): Use a widget for the area of images.
-            // The Image widget shows the image only when imageAsset
-            // is not null. See: Image class, widgets library, Dart API.
-            // If the image file is missing, a grey placeholder shows.
-            if (imageAsset != null)
+            // Post image: asset or network, only when the post has one.
+            if (hasImage)
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
-                child: Image.asset(
-                  imageAsset!,
+                child: buildImage(
+                  imageUrl,
                   width: double.infinity,
                   height: 300.h,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: double.infinity,
-                      height: 200.h,
-                      color: AppColors.lightGrey,
-                      alignment: Alignment.center,
-                      child: const CustomText(
-                        text: 'Post image',
-                        color: AppColors.grey,
-                      ),
-                    );
-                  },
+                  fallback: Container(
+                    width: double.infinity,
+                    height: 200.h,
+                    color: AppColors.lightGrey,
+                    alignment: Alignment.center,
+                    child: const CustomText(
+                      text: 'Post image',
+                      color: AppColors.grey,
+                    ),
+                  ),
                 ),
               ),
             SizedBox(height: 10.h),
@@ -120,7 +100,7 @@ class NewsFeedCard extends StatelessWidget {
                   size: 18,
                 ),
                 SizedBox(width: 4.w),
-                CustomText(text: '$likes'),
+                CustomText(text: '$numOfLikes'),
                 const Spacer(),
                 CustomText(
                   text: '$comments Comments   $shares Shares',
@@ -130,17 +110,13 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
             const Divider(),
-            // Like, Comment, and Share buttons.
-            // TODO (Enhancement 3): Change the like and comment icon
-            // buttons into widget-based buttons. They are already
-            // widgets below; style them to match the example output.
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 _ActionButton(
                   icon: Icons.thumb_up_outlined,
                   label: 'Like',
-                  onTap: onLike,
+                  onTap: onLike ?? () {},
                 ),
                 _ActionButton(
                   icon: Icons.comment_outlined,
