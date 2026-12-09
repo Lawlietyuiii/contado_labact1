@@ -3,9 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 // The main screen: an app bar and a bottom navigation bar
-// (Home, Notifications, Friends, Videos, Menu).
+// (Home, Notifications, Friends, Videos, Profile).
+// Lab 3A: the last tab is now the ProfileScreen.
 // Enhancement 2: the app bar title changes with the selected tab.
 // Enhancement 3: more BottomNavigationBarItem entries.
 
@@ -24,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
     NotificationScreen(),
     Center(child: Text('Friends')),
     Center(child: Text('Videos')),
-    Center(child: Text('Menu')),
+    ProfileScreen(),
   ];
 
   // One title per tab, in the same order as _pages.
@@ -33,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
     'Notifications',
     'Friends',
     'Videos',
-    'Menu',
+    'Profile',
   ];
 
   void _onItemTapped(int index) {
@@ -70,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.video_library),
             label: 'Videos',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.menu), label: 'Menu'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         currentIndex: _selectedIndex,
         selectedItemColor: AppColors.facebookBlue,

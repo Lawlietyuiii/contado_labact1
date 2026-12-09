@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 // The newsfeed: a list of 10 posts.
 // Enhancement 1: every post has its own values (likes, comments, shares),
-// its own date, and an image only when imageAsset is not null.
+// its own date, and an image only when imageUrl is not empty.
+// Lab 3A: imageUrl and profileImageUrl accept an asset path or a network URL.
 
 class Post {
   Post({
@@ -13,8 +14,8 @@ class Post {
     required this.likes,
     required this.comments,
     required this.shares,
-    this.imageAsset,
-    this.avatarAsset,
+    this.imageUrl,
+    this.profileImageUrl,
   });
 
   final String authorName;
@@ -23,8 +24,8 @@ class Post {
   int likes;
   final int comments;
   final int shares;
-  final String? imageAsset;
-  final String? avatarAsset;
+  final String? imageUrl;
+  final String? profileImageUrl;
 }
 
 class NewsFeedScreen extends StatefulWidget {
@@ -44,8 +45,8 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       likes: 100,
       comments: 12,
       shares: 3,
-      imageAsset: null,
-      avatarAsset: 'assets/images/dave.jpg',
+      imageUrl: null,
+      profileImageUrl: 'assets/images/dave.jpg',
     ),
     Post(
       authorName: 'James Manuel',
@@ -55,8 +56,8 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       comments: 42,
       shares: 5,
       // If the image file is missing, the card shows a grey placeholder.
-      imageAsset: 'assets/images/post_image.jpg',
-      avatarAsset: 'assets/images/james.jpg',
+      imageUrl: 'assets/images/post_image.jpg',
+      profileImageUrl: 'assets/images/james.jpg',
     ),
     // 8 more posts to reach 10.
     Post(
@@ -74,7 +75,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       likes: 83,
       comments: 15,
       shares: 2,
-      imageAsset: 'assets/images/post_image.jpg',
+      imageUrl: 'assets/images/post_image.jpg',
     ),
     Post(
       authorName: 'Angela Cruz',
@@ -91,7 +92,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       likes: 120,
       comments: 18,
       shares: 7,
-      imageAsset: 'assets/images/post_image.jpg',
+      imageUrl: 'assets/images/post_image.jpg',
     ),
     Post(
       authorName: 'Jasmine Lim',
@@ -116,7 +117,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       likes: 150,
       comments: 27,
       shares: 9,
-      imageAsset: 'assets/images/post_image.jpg',
+      imageUrl: 'assets/images/post_image.jpg',
     ),
     Post(
       authorName: 'Ken Aquino',
@@ -140,15 +141,15 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
-          authorName: post.authorName,
+        return PostCard(
+          userName: post.authorName,
+          postContent: post.text,
+          numOfLikes: post.likes,
           date: post.date,
-          text: post.text,
-          likes: post.likes,
           comments: post.comments,
           shares: post.shares,
-          imageAsset: post.imageAsset,
-          avatarAsset: post.avatarAsset,
+          imageUrl: post.imageUrl,
+          profileImageUrl: post.profileImageUrl,
           onLike: () => _likePost(index),
         );
       },
