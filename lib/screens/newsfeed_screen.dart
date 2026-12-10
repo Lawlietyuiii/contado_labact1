@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../widgets/post_card.dart';
 
 // The newsfeed: a list of 10 posts.

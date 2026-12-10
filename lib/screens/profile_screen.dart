@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../widgets/custom_button.dart';
@@ -7,17 +7,7 @@ import '../widgets/custom_text.dart';
 import '../widgets/post_card.dart';
 import 'newsfeed_screen.dart' show Post;
 
-// The profile screen: a cover photo, a profile picture, the name,
-// followers and following, two buttons, and three tabs (Posts, About, Photos).
-//
-// Enhancement 1: the profile name is my name. Images accept asset paths or
-//                network URLs and show a fallback when the value is empty.
-// Enhancement 2: custom number of followers and following.
-// Enhancement 3: the Posts tab reuses PostCard (the old newsfeed card).
-// Enhancement 4: the About tab uses CustomInformation rows.
-// Enhancement 5: the Photos tab uses GridView.count.
 
-// ---- My profile data (change these to your own) ----
 const String _profileName = 'Dave Contado';
 const String _followers = '1.2K';
 const String _following = '350';

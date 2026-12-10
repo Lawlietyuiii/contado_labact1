@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Values used in many places: the app name and colors for the app.
 // Change these values to fit your own app.
@@ -71,7 +71,7 @@ Widget buildAvatar(String? path, {required double radius}) {
     backgroundImage: provider,
     // Does nothing if the image is missing; the icon below is not shown
     // then, so the grey circle stays.
-    onBackgroundImageError: provider == null ? null : (_, __) {},
+    onBackgroundImageError: provider == null ? null : (_, _) {},
     child: provider == null
         ? Icon(Icons.person, color: AppColors.grey, size: radius)
         : null,
